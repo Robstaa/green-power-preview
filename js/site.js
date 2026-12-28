@@ -82,10 +82,12 @@ $('#msg').onsubmit=async e=>{
   e.preventDefault();const f=e.currentTarget,b=f.querySelector('button'),say=t=>$('#sent').textContent=t,number=f.phone.value.trim();
   b.disabled=true;say('Sending…');
   try{
-    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}),d=await r.json();
-    if(!r.ok)throw Object.assign(new Error(),{text:d.error});
+    const {redirect,...data}=Object.fromEntries(new FormData(f)); // redirect is only for browsers without JavaScript
+    data.subject=`Please call ${data.name}, ${number}`;
+    const r=await fetch(f.action,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json',Accept:'application/json'}}),d=await r.json();
+    if(!r.ok||!d.success)throw new Error(d.message);
     f.reset();say(`Thank you. Ross will call you on ${number} within one working day.`);
-  }catch(x){say(x.text||'Your number could not be sent. Please call us on +27 (0)11 312 5430.')}
+  }catch{say('Your number could not be sent. Please call us on +27 (0)11 312 5430.')}
   b.disabled=false};
 }
 }

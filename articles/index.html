@@ -32,10 +32,14 @@
 </main>
 <section class="band talk" id="call"><div class="in grid">
   <div><h2>Leave your number and Ross will call you</h2><p>Just your name and number. Ross Matthews will call you <strong>within one working day</strong> to talk about what your site could save.</p></div>
-  <form id="msg" action="/green-power-preview/contact.php" method="post">
+  <form id="msg" action="https://api.web3forms.com/submit" method="post">
     <div><label for="nm">Your name</label><input id="nm" name="name" autocomplete="name" maxlength="100" required></div>
     <div><label for="ph">Your phone number</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" pattern="0[1-9]\d[\s\-]?\d{3}[\s\-]?\d{4}|(\+|00)?[1-9][0-9\(\)\s\-]{8,21}" title="10 digits, like 082-123-4567, or a number with its country code" required></div>
-    <div class="hp" aria-hidden="true"><label for="web">Leave this empty</label><input id="web" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="hp" aria-hidden="true"><label for="bot">Leave this unticked</label><input id="bot" name="botcheck" type="checkbox" tabindex="-1"></div>
+    <input type="hidden" name="access_key" value="">
+    <input type="hidden" name="subject" value="Please call: request from the website">
+    <input type="hidden" name="from_name" value="Green Power website">
+    <input type="hidden" name="redirect" value="https://green-power.co.za/thanks/">
     <input type="hidden" name="page" value="/articles/">
     <div><button class="btn">Call me</button><p id="sent" role="status"></p><p class="note">We use your number only to call you back. <a href="/green-power-preview/privacy/">Privacy</a></p></div>
   </form>
@@ -47,5 +51,5 @@
   <nav aria-label="Footer"><a href="/green-power-preview/how-it-works/">How it works</a><a href="/green-power-preview/solar-and-battery/">Solar and battery</a><a href="/green-power-preview/services/">Services</a><a href="/green-power-preview/epc/">EPC</a><a href="/green-power-preview/track-record/">Track record</a><a href="/green-power-preview/about/">About</a><a href="/green-power-preview/articles/">Articles</a><a href="/green-power-preview/contact/">Contact</a><a href="/green-power-preview/privacy/">Privacy</a></nav>
   <p>© 2026 Green Power. Draft, not yet published.</p>
 </div></footer>
-<script src="/green-power-preview/js/site.js?v=cadaca09"></script>
+<script src="/green-power-preview/js/site.js?v=730c8279"></script>
 <script>addEventListener('submit',e=>{if(e.target.id!=='msg')return;e.preventDefault();e.stopImmediatePropagation();document.getElementById('sent').textContent='This is a preview, so nothing was sent. On the live site: “Thank you. Ross will call you on '+e.target.phone.value+' within one working day.”'},true)</script></body></html>
