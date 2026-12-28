@@ -61,11 +61,11 @@ function check(){const u=$('#use').value,a=+$('#area').value,min=+$('input[name=
 $('#chk').oninput=check;$('#chk').onsubmit=e=>e.preventDefault();check();
 }
 
-// Savings: 10 to 15% of monthly spend. The page already holds the result for R100,000.
+// Savings: 8 to 15% of monthly spend. The page already holds the result for R100,000.
 if($('#spend'))$('#spend').oninput=e=>{
   const n=+e.target.value.replace(/\D/g,''),r=v=>fmt(n>=10000?Math.round(v/100)*100:v);
   e.target.value=n?fmt(n):'';
-  $('#saves').innerHTML=n?`You could save about <b>R${r(n*.1)} to R${r(n*.15)}</b> a month`:'Enter your monthly spend to see a typical saving';
+  $('#saves').innerHTML=n?`You could save about <b>R${r(n*.08)} to R${r(n*.15)}</b> a month`:'Enter your monthly spend to see a typical saving';
 };
 
 // Call form. Without JavaScript it posts normally and lands on /thanks/.
