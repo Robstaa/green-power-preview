@@ -70,6 +70,13 @@ if($('#spend'))$('#spend').oninput=e=>{
 
 // Call form. Without JavaScript it posts normally and lands on /thanks/.
 if($('#msg')){
+// South African numbers read 083-307-3073. Numbers from other countries stay as typed.
+const sa=v=>{let d=v.replace(/\D/g,'');if(/^\s*(\+|00)?27/.test(v)&&d.replace(/^0*27\D?0?/,'').length===9)d='0'+d.replace(/^0*270?/,'');
+  return d[0]==='0'&&d[1]!=='0'&&d.length<=10?[d.slice(0,3),d.slice(3,6),d.slice(6)].filter(Boolean).join('-'):v};
+const tidy=e=>{const f=e.target,v=f.value,at=f.selectionStart,n=sa(v);if(n===v)return;
+  const digits=v.slice(0,at).replace(/\D/g,'').length,end=at===v.length;f.value=n;
+  if(!end&&document.activeElement===f){let i=0,c=0;while(c<digits&&i<n.length)if(/\d/.test(n[i++]))c++;f.setSelectionRange(i,i)}};
+for(const t of['input','change'])$('#ph').addEventListener(t,tidy);
 document.querySelectorAll('a[href="#call"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#nm').focus({preventScroll:true}),50)));
 $('#msg').onsubmit=async e=>{
   e.preventDefault();const f=e.currentTarget,b=f.querySelector('button'),say=t=>$('#sent').textContent=t,number=f.phone.value.trim();
